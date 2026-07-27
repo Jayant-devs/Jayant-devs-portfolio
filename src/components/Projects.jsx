@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ExternalLink, Github, Mic, Music, Scissors, BarChart3, Car, Code, Bot, Video, Hand, Smartphone } from 'lucide-react';
+import { ExternalLink, Github, Mic, Music, Scissors, BarChart3, Car, Code, Bot, Video, Hand, Smartphone, ChevronDown, ChevronUp } from 'lucide-react';
 
 import jarvisImg from '../assets/jarvis.png';
 import frenziImg from '../assets/frenzi.png';
@@ -378,14 +378,27 @@ function LayeredProjectCard({ project, index, onOpenModal }) {
   );
 }
 
+const INITIAL_PROJECTS_COUNT = 6;
+
 export default function Projects() {
   const [activeTab, setActiveTab] = useState('All');
+  const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
 
-  const filteredProjects =
+  const matchingProjects =
     activeTab === 'All'
       ? projectsData
       : projectsData.filter((p) => p.categoryTag === activeTab);
+
+  const hasMore = matchingProjects.length > INITIAL_PROJECTS_COUNT;
+  const displayedProjects =
+    !showAll && hasMore
+      ? matchingProjects.slice(0, INITIAL_PROJECTS_COUNT)
+      : matchingProjects;
+
+  const handleTabChange = (cat) => {
+    setActiveTab(cat);
+  };
 
   return (
     <section id="work" style={{ padding: '6.5rem 0', position: 'relative' }}>
@@ -420,7 +433,7 @@ export default function Projects() {
             return (
               <button
                 key={cat}
-                onClick={() => setActiveTab(cat)}
+                onClick={() => handleTabChange(cat)}
                 style={{
                   position: 'relative',
                   padding: '0.55rem 1.2rem',
@@ -463,7 +476,7 @@ export default function Projects() {
           }}
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, idx) => (
+            {displayedProjects.map((project, idx) => (
               <motion.div
                 key={project.id}
                 layout
@@ -481,6 +494,62 @@ export default function Projects() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* View More / GitHub Actions */}
+        {hasMore && (
+          <motion.div
+            layout
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '1rem',
+              marginTop: '3.5rem',
+              flexWrap: 'wrap',
+            }}
+          >
+            <button
+              onClick={() => setShowAll((prev) => !prev)}
+              className="btn-primary"
+              style={{
+                padding: '0.85rem 1.8rem',
+                fontSize: '0.95rem',
+                borderRadius: 'var(--radius-full)',
+                boxShadow: '0 10px 30px -10px rgba(37, 99, 235, 0.5)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.6rem',
+              }}
+            >
+              <span>
+                {showAll
+                  ? 'Show Featured Only'
+                  : `View All Projects (${matchingProjects.length})`}
+              </span>
+              {showAll ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+            </button>
+
+            <a
+              href="https://github.com/GoldleoM"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-outline"
+              style={{
+                padding: '0.85rem 1.8rem',
+                fontSize: '0.95rem',
+                borderRadius: 'var(--radius-full)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.6rem',
+              }}
+            >
+              <Github size={18} />
+              <span>Explore GitHub</span>
+            </a>
+          </motion.div>
+        )}
       </div>
 
       {selectedProject && (
@@ -492,3 +561,4 @@ export default function Projects() {
     </section>
   );
 }
+
