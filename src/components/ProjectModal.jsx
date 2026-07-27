@@ -3,6 +3,28 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Github } from 'lucide-react';
 
 const PROJECT_DETAILS = {
+  notesmanager: {
+    snippet: `// Gemini AI Document Chat & Summarization Assistant
+import { GoogleGenAI } from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
+
+export async function askGeminiStudyAssistant(documentContext: string, query: string) {
+  const response = await ai.models.generateContent({
+    model: 'gemini-2.5-flash',
+    contents: [
+      { role: 'user', parts: [{ text: \`Document Context:\\n\${documentContext}\\n\\nQuestion: \${query}\` }] }
+    ]
+  });
+  return response.text;
+}`,
+    architecture: [
+      'React 19 + TypeScript + Vite Core',
+      'Google Gemini AI Integration',
+      'Supabase & Firebase Realtime Cloud',
+      'PDF.js & KaTeX Book Flip Viewer',
+    ],
+  },
   opencode: {
     snippet: `# OpenCode Local AI Agent Engine
 from langchain_community.llms import Ollama

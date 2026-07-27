@@ -10,6 +10,7 @@ import placementImg from '../assets/placement.png';
 import carpriceImg from '../assets/carprice.png';
 import watchpartyImg from '../assets/watchparty.png';
 import aircursorImg from '../assets/aircursor.png';
+import notesmanagerImg from '../assets/notesmanager.png';
 import ProjectModal from './ProjectModal';
 import KineticScrollText from './KineticScrollText';
 
@@ -47,8 +48,23 @@ const projectsData = [
     accent: '#6366f1',
   },
   {
-    id: 'watchparty',
+    id: 'notesmanager',
     number: '03',
+    categoryTag: 'Full-Stack & Mobile',
+    category: 'FULL-STACK · AI STUDY ASSISTANT',
+    title: 'NotesManager — AI Digital Workspace',
+    description:
+      'Full-stack intelligent digital notes and document workspace featuring Google Gemini AI assistant for interactive Q&A, PDF book flip viewer, KaTeX math rendering, drag-and-drop subject sorting, and Supabase cloud persistence.',
+    tags: ['React 19', 'TypeScript', 'Google Gemini AI', 'Supabase', 'Firebase', 'PDF.js', 'KaTeX', 'Tailwind CSS'],
+    github: 'https://github.com/GoldleoM/NotesManager',
+    demo: 'https://notes-99a72.web.app/',
+    image: notesmanagerImg,
+    icon: Code,
+    accent: '#8b5cf6',
+  },
+  {
+    id: 'watchparty',
+    number: '04',
     categoryTag: 'Full-Stack & Mobile',
     category: 'FULL-STACK · REAL-TIME VIDEO SYNC',
     title: 'WatchParty — Synchronized Video & Chat',
@@ -63,7 +79,7 @@ const projectsData = [
   },
   {
     id: 'jarvis',
-    number: '04',
+    number: '05',
     categoryTag: 'AI & Voice Systems',
     category: 'AI AGENTS · VOICE INTERFACES',
     title: 'Jarvis Voice Engine',
@@ -78,7 +94,7 @@ const projectsData = [
   },
   {
     id: 'aircursor',
-    number: '05',
+    number: '06',
     categoryTag: 'AI & Voice Systems',
     category: 'COMPUTER VISION · GESTURE CONTROL',
     title: 'AirCursor — Hand Gesture Mouse Control',
@@ -93,7 +109,7 @@ const projectsData = [
   },
   {
     id: 'walkinsalon',
-    number: '06',
+    number: '07',
     categoryTag: 'Full-Stack & Mobile',
     category: 'MOBILE APP · QUEUE MANAGEMENT',
     title: 'walkInSalon — On-Demand Booking',
@@ -108,7 +124,7 @@ const projectsData = [
   },
   {
     id: 'music-player',
-    number: '07',
+    number: '08',
     categoryTag: 'Full-Stack & Mobile',
     category: 'MOBILE APP · AUDIO PLAYER',
     title: 'Music Player — Offline Android App',
@@ -123,7 +139,7 @@ const projectsData = [
   },
   {
     id: 'placement',
-    number: '08',
+    number: '09',
     categoryTag: 'Full-Stack & Mobile',
     category: 'ANALYTICS · DASHBOARD SYSTEM',
     title: 'Placement Tracking & Reports Module',
@@ -138,7 +154,7 @@ const projectsData = [
   },
   {
     id: 'car-price',
-    number: '09',
+    number: '10',
     categoryTag: 'Machine Learning',
     category: 'MACHINE LEARNING · VALUATION MODEL',
     title: 'Car Price Predictor Engine',
