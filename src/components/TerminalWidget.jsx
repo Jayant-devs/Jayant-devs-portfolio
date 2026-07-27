@@ -43,7 +43,7 @@ const COMMANDS = {
 
   whoami: `Aaron Jain
 AI Systems & Machine Learning Engineer
-Education: B.Tech in CSE @ LNMIIT (2024 - 2028 | CGPA: 6.81)
+Education: B.Tech in CSE @ LNMIIT (2024 - 2028)
 Location: Jaipur, India
 GitHub: github.com/GoldleoM | LinkedIn: linkedin.com/in/aaron-jain`,
 

@@ -73,7 +73,7 @@ export default function About() {
             </h2>
 
             <p style={{ color: 'var(--text-muted)', fontSize: '1.02rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
-              I am a B.Tech Computer Science student at <strong>The LNM Institute of Information Technology (LNMIIT)</strong> with a CGPA of 6.81, focusing on AI systems, machine learning engineering, and local LLM tool calling workflows.
+              I am a B.Tech Computer Science student at <strong>The LNM Institute of Information Technology (LNMIIT)</strong>, focusing on AI systems, machine learning engineering, and local LLM tool calling workflows.
             </p>
 
             <p style={{ color: 'var(--text-muted)', fontSize: '1.02rem', lineHeight: 1.7, marginBottom: '2rem' }}>
@@ -85,9 +85,9 @@ export default function About() {
               <div style={{ padding: '1.25rem', borderRadius: 'var(--radius-md)', background: '#111827', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-blue)', marginBottom: '0.4rem' }}>
                   <Award size={18} />
-                  <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>LNMIIT B.TECH</span>
+                  <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>LNMIIT CSE</span>
                 </div>
-                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff' }}>6.81 CGPA</span>
+                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff' }}>2024 – 2028</span>
               </div>
 
               <div style={{ padding: '1.25rem', borderRadius: 'var(--radius-md)', background: '#111827', border: '1px solid rgba(255, 255, 255, 0.08)' }}>

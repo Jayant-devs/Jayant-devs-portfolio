@@ -26,10 +26,10 @@ const timelineEvents = [
   {
     year: 'AUG 2024 — MAY 2028',
     title: 'The LNM Institute of Information Technology (LNMIIT)',
-    role: 'Bachelor of Technology in CSE (CGPA: 6.81)',
-    description: 'Pursuing B.Tech in Computer Science & Engineering with a CGPA of 6.81. Coursework: Data Structures & Algorithms, Operating Systems, Computer Architecture, OOP, DBMS.',
+    role: 'Bachelor of Technology in CSE',
+    description: 'Pursuing B.Tech in Computer Science & Engineering. Coursework: Data Structures & Algorithms, Operating Systems, Computer Architecture, OOP, DBMS.',
     icon: GraduationCap,
-    tags: ['LNMIIT', 'B.Tech CSE', 'CGPA 6.81', 'Data Structures & Algorithms', 'DBMS', 'Operating Systems'],
+    tags: ['LNMIIT', 'B.Tech CSE', 'Data Structures & Algorithms', 'DBMS', 'Operating Systems'],
     accent: '#10b981',
   },
 ];
