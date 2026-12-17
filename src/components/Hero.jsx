@@ -1,42 +1,25 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Linkedin, Github, MapPin, GraduationCap } from 'lucide-react';
-import profileImg from '../assets/profile.jpg';
+import { ArrowDown, Github, FileText, Cpu, Zap, Activity, Layers, Compass, Clock } from 'lucide-react';
 import Magnetic from './Magnetic';
+import ProfilePortraitCard from './ProfilePortraitCard';
 
-const titleWords = ['Engineering', 'Intelligent', 'Systems', 'for', 'Impact.'];
+const techBadges = [
+  { label: 'STM32F446RE', icon: Cpu, color: '#10b981' },
+  { label: 'SPI / DMA', icon: Zap, color: '#06b6d4' },
+  { label: 'I²C / UART', icon: Activity, color: '#3b82f6' },
+  { label: 'FreeRTOS / IMU', icon: Compass, color: '#10b981' },
+  { label: '2-Layer PCB', icon: Layers, color: '#f59e0b' },
+  { label: 'Timers / RTC', icon: Clock, color: '#8b5cf6' },
+];
 
 export default function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-      },
-    },
-  };
-
-  const wordVariants = {
-    hidden: { opacity: 0, y: 30, rotateX: -30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      rotateX: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 300,
-        damping: 24,
-      },
-    },
-  };
-
   return (
     <section
       id="top"
       style={{
-        minHeight: '92vh',
-        paddingTop: '7.5rem',
+        minHeight: '94vh',
+        paddingTop: '8rem',
         paddingBottom: '4rem',
         display: 'flex',
         alignItems: 'center',
@@ -47,253 +30,197 @@ export default function Hero() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr',
-            gap: '3.5rem',
+            gap: '2.75rem',
             alignItems: 'center',
           }}
-          className="hero-grid"
+          className="hero-layout"
         >
-          {/* Text Column */}
-          <div>
+          {/* Left Column: Engineering Hook & Stack */}
+          <div style={{ maxWidth: '820px' }}>
+            {/* Live Telemetry Status Pill */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}
             >
-              <motion.div
-                className="status-pill"
-                whileHover={{ scale: 1.05 }}
-                transition={{ type: 'spring', stiffness: 400 }}
-              >
+              <div className="status-pill">
                 <span className="status-dot" />
-                <span>Available for AI/ML Opportunities</span>
-              </motion.div>
+                <span>OPEN TO SUMMER 2027 INTERNSHIPS</span>
+              </div>
 
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-dim)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                <MapPin size={14} color="var(--accent-blue)" />
-                Jaipur, India
+              <span
+                style={{
+                  fontSize: '0.84rem',
+                  fontFamily: 'var(--font-mono)',
+                  color: 'var(--text-dim)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                }}
+              >
+                LNMIIT B.Tech. ECE (&apos;28) · CGPA 8.06/10 · IIT Ropar Research Intern
               </span>
             </motion.div>
 
+            {/* Name and Role Title */}
             <motion.h1
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
               style={{
                 fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(2.4rem, 5.5vw, 4.2rem)',
+                fontSize: 'clamp(2.6rem, 5.8vw, 4.4rem)',
                 fontWeight: 800,
-                lineHeight: 1.12,
+                lineHeight: 1.08,
                 letterSpacing: '-0.03em',
-                marginBottom: '1.25rem',
+                marginBottom: '1rem',
                 color: '#ffffff',
               }}
             >
-              Aaron Jain
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '0.4rem 0.75rem',
-                  fontSize: 'clamp(1.5rem, 3.5vw, 2.4rem)',
-                  fontWeight: 700,
-                  color: 'var(--text-muted)',
-                  marginTop: '0.4rem',
-                  perspective: '1000px',
-                }}
-              >
-                {titleWords.map((word, i) => (
-                  <motion.span
-                    key={i}
-                    variants={wordVariants}
-                    style={{
-                      display: 'inline-block',
-                      color: word === 'Intelligent' || word === 'Impact.' ? '#ffffff' : 'var(--text-muted)',
-                      textDecoration: word === 'Impact.' ? 'underline decoration-blue-500 decoration-2' : 'none',
-                    }}
-                  >
-                    {word}
-                  </motion.span>
-                ))}
-              </motion.div>
+              Jayant Chopra
             </motion.h1>
 
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              style={{
+                fontSize: 'clamp(1.25rem, 2.8vw, 1.85rem)',
+                fontWeight: 700,
+                fontFamily: 'var(--font-display)',
+                background: 'linear-gradient(90deg, #10b981 0%, #06b6d4 50%, #3b82f6 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                marginBottom: '1.25rem',
+              }}
+            >
+              Embedded Systems &amp; Electronics Engineer
+            </motion.div>
+
+            {/* Core Hook Statement */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
               style={{
-                fontSize: 'clamp(1.02rem, 1.8vw, 1.15rem)',
-                color: 'var(--text-muted)',
-                maxWidth: '600px',
-                lineHeight: 1.65,
+                fontSize: 'clamp(1.1rem, 2vw, 1.35rem)',
+                fontWeight: 500,
+                color: 'var(--text-main)',
+                lineHeight: 1.5,
+                marginBottom: '1rem',
+              }}
+            >
+              I build systems where <strong>hardware</strong>, <strong>firmware</strong>, and <strong>real-world signals</strong> meet.
+            </motion.p>
+
+            {/* Secondary Domain Line */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.35 }}
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.92rem',
+                color: 'var(--accent-pcb)',
+                letterSpacing: '0.04em',
                 marginBottom: '2rem',
               }}
             >
-              Computer Science student at LNMIIT (CSE ’28) building production-focused AI systems, low-latency local voice assistants, and audio vector recommendation engines.
-            </motion.p>
+              Embedded Firmware • Hardware–Software Integration • Real-Time Sensing • Robotics &amp; IoT
+            </motion.div>
 
-            {/* CTAs with Magnetic Animation */}
+            {/* Action Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '1rem',
+                flexWrap: 'wrap',
+                marginBottom: '3rem',
+              }}
             >
-              <Magnetic distance={0.3}>
-                <a href="#work" className="btn-primary">
-                  <span>View Selected Work</span>
-                  <ArrowDown size={18} />
+              <Magnetic distance={0.25}>
+                <a href="#featured" className="btn-primary">
+                  <span>Explore Projects</span>
+                  <ArrowDown size={17} />
                 </a>
               </Magnetic>
 
               <Magnetic distance={0.25}>
                 <a
-                  href="https://github.com/GoldleoM"
+                  href="https://github.com/Jayant-devs"
                   target="_blank"
                   rel="noreferrer"
                   className="btn-outline"
                 >
-                  <Github size={18} />
-                  <span>GitHub</span>
+                  <Github size={17} />
+                  <span>View GitHub</span>
                 </a>
               </Magnetic>
 
               <Magnetic distance={0.25}>
                 <a
-                  href="https://www.linkedin.com/in/aaron-jain"
+                  href="/resume.pdf"
                   target="_blank"
                   rel="noreferrer"
                   className="btn-outline"
+                  style={{ borderColor: 'rgba(16, 185, 129, 0.35)' }}
                 >
-                  <Linkedin size={18} />
-                  <span>LinkedIn</span>
+                  <FileText size={17} color="var(--accent-pcb)" />
+                  <span>View Resume</span>
+                  <span style={{ fontSize: '0.85rem', opacity: 0.75 }}>↗</span>
                 </a>
               </Magnetic>
             </motion.div>
 
-            {/* Quick Metrics Bar */}
+            {/* Hardware Stack Badges */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
               style={{
-                marginTop: '3rem',
-                paddingTop: '1.5rem',
-                borderTop: '1px solid var(--border-color)',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(3, 1fr)',
-                gap: '1.5rem',
-                maxWidth: '540px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '0.65rem',
+                alignItems: 'center',
               }}
             >
-              <motion.div whileHover={{ y: -3 }} transition={{ type: 'spring' }}>
-                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>5+</span>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-dim)', fontWeight: 500 }}>Production Systems</span>
-              </motion.div>
-              <motion.div whileHover={{ y: -3 }} transition={{ type: 'spring' }}>
-                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--accent-blue)', display: 'block' }}>85K+</span>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-dim)', fontWeight: 500 }}>Audio Tracks Indexed</span>
-              </motion.div>
-              <motion.div whileHover={{ y: -3 }} transition={{ type: 'spring' }}>
-                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', display: 'block' }}>2028</span>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-dim)', fontWeight: 500 }}>LNMIIT CSE Grad</span>
-              </motion.div>
+              <span style={{ fontSize: '0.78rem', fontFamily: 'var(--font-mono)', color: 'var(--text-dim)', marginRight: '0.3rem' }}>
+                CORE STACK:
+              </span>
+              {techBadges.map((badge) => (
+                <motion.div
+                  key={badge.label}
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    padding: '0.35rem 0.75rem',
+                    borderRadius: 'var(--radius-sm)',
+                    background: '#09111c',
+                    border: `1px solid ${badge.color}40`,
+                    color: '#f1f5f9',
+                    fontSize: '0.8rem',
+                    fontFamily: 'var(--font-mono)',
+                    boxShadow: `0 2px 10px -2px ${badge.color}25`,
+                  }}
+                >
+                  <badge.icon size={13} color={badge.color} />
+                  <span>{badge.label}</span>
+                </motion.div>
+              ))}
             </motion.div>
           </div>
 
-          {/* Profile Photo Column */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              position: 'relative',
-            }}
-          >
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-              style={{
-                position: 'relative',
-                width: '100%',
-                maxWidth: '380px',
-              }}
-            >
-              {/* Photo Frame Container - Solid Card */}
-              <div
-                className="card-solid"
-                style={{
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '12px',
-                  overflow: 'hidden',
-                }}
-              >
-                <img
-                  src={profileImg}
-                  alt="Aaron Jain Portrait"
-                  style={{
-                    width: '100%',
-                    height: '420px',
-                    objectFit: 'cover',
-                    objectPosition: 'top center',
-                    borderRadius: 'calc(var(--radius-lg) - 6px)',
-                    display: 'block',
-                  }}
-                />
-              </div>
-
-              {/* Floating Badge */}
-              <motion.div
-                className="card-solid"
-                whileHover={{ scale: 1.05 }}
-                transition={{ type: 'spring', stiffness: 400 }}
-                style={{
-                  position: 'absolute',
-                  bottom: '-1.25rem',
-                  right: '-1rem',
-                  padding: '0.75rem 1.25rem',
-                  borderRadius: 'var(--radius-md)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                  backgroundColor: '#0d121f',
-                }}
-              >
-                <div
-                  style={{
-                    padding: '0.4rem',
-                    borderRadius: 'var(--radius-sm)',
-                    background: '#070a12',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    color: 'var(--accent-blue)',
-                  }}
-                >
-                  <GraduationCap size={20} />
-                </div>
-                <div>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-dim)', display: 'block', fontWeight: 600 }}>EDUCATION</span>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#ffffff' }}>LNMIIT CSE ’28</span>
-                </div>
-              </motion.div>
-            </motion.div>
-          </motion.div>
+          {/* Right Column: Framed Lab Portrait Card */}
+          <ProfilePortraitCard />
         </div>
       </div>
-
-      <style>{`
-        @media (min-width: 900px) {
-          .hero-grid {
-            grid-template-columns: 1.2fr 0.8fr !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

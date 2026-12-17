@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, ArrowUpRight, Github, Linkedin, Check, Copy, Sparkles } from 'lucide-react';
+import { Mail, ArrowUpRight, Github, Linkedin, Check, Copy, Sparkles, Globe } from 'lucide-react';
 import Magnetic from './Magnetic';
+import profilePhoto from '../assets/profile.jpg';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const email = 'aaronjain100@gmail.com';
+  const email = 'jayantchopra.dev@gmail.com';
 
   const copyEmail = () => {
     navigator.clipboard.writeText(email);
@@ -14,10 +15,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" style={{ padding: '5.5rem 0 3rem 0', position: 'relative' }}>
+    <section id="contact" style={{ padding: '6.5rem 0 3rem 0', position: 'relative' }}>
       <div className="container">
         <div>
-          <div className="section-kicker">04 — Get In Touch</div>
+          <div className="section-kicker">09 — Get In Touch</div>
         </div>
 
         <div
@@ -27,9 +28,45 @@ export default function Contact() {
             padding: 'clamp(2rem, 5vw, 3.5rem)',
             marginTop: '1.5rem',
             position: 'relative',
+            borderTop: '3px solid var(--accent-pcb)',
           }}
         >
           <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
+              <div
+                style={{
+                  width: '60px',
+                  height: '60px',
+                  borderRadius: '50%',
+                  overflow: 'hidden',
+                  border: '2px solid rgba(16, 185, 129, 0.7)',
+                  boxShadow: '0 0 18px rgba(16, 185, 129, 0.25)',
+                  flexShrink: 0,
+                  background: '#05080e',
+                }}
+              >
+                <img
+                  src={profilePhoto}
+                  alt="Jayant Chopra"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: '50% 18%',
+                    transform: 'scale(1.65)',
+                    transformOrigin: '49% 18%',
+                    display: 'block',
+                  }}
+                />
+              </div>
+              <div>
+                <div style={{ fontSize: '1.02rem', fontWeight: 800, color: '#ffffff' }}>Jayant Chopra</div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#6ee7b7' }}>
+                  Embedded Systems &amp; Electronics Engineer · Summer 2027 Internships
+                </div>
+              </div>
+            </div>
+
             <h2
               style={{
                 fontFamily: 'var(--font-heading)',
@@ -37,16 +74,15 @@ export default function Contact() {
                 fontWeight: 800,
                 lineHeight: 1.2,
                 letterSpacing: '-0.02em',
-                marginBottom: '1.5rem',
+                marginBottom: '1.25rem',
                 color: '#ffffff',
               }}
             >
-              Interested in working together or <br />
-              discussing AI & machine learning systems?
+              Open to Summer 2027 internships &amp; hardware–firmware builds.
             </h2>
 
-            <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', maxWidth: '580px', marginBottom: '2.5rem' }}>
-              Feel free to reach out via email or connect on LinkedIn and GitHub.
+            <p style={{ color: 'var(--text-muted)', fontSize: '1.08rem', maxWidth: '680px', marginBottom: '2.5rem', lineHeight: 1.7 }}>
+              Pre-final-year B.Tech. ECE student at LNMIIT Jaipur interested in embedded firmware, microcontroller drivers, real-time sensing, IoT, robotics, and hardware–software integration. Reach out via email or LinkedIn.
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '3rem', position: 'relative' }}>
@@ -54,10 +90,10 @@ export default function Contact() {
                 <a
                   href={`mailto:${email}`}
                   className="btn-primary"
-                  style={{ fontSize: '1rem', padding: '0.85rem 1.75rem' }}
+                  style={{ fontSize: '0.98rem', padding: '0.85rem 1.75rem' }}
                 >
                   <Mail size={18} />
-                  <span>{email}</span>
+                  <span>Email Me</span>
                   <ArrowUpRight size={16} />
                 </a>
               </Magnetic>
@@ -105,14 +141,27 @@ export default function Contact() {
                   </AnimatePresence>
                 </button>
               </Magnetic>
+
+              <Magnetic distance={0.3}>
+                <a
+                  href="https://www.linkedin.com/in/jayantchopra/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-outline"
+                  style={{ fontSize: '0.95rem', padding: '0.85rem 1.5rem', borderColor: 'rgba(6, 182, 212, 0.35)' }}
+                >
+                  <Linkedin size={18} color="#06b6d4" />
+                  <span>LinkedIn Profile</span>
+                </a>
+              </Magnetic>
             </div>
           </div>
 
-          {/* Footer Bar */}
+          {/* Social Links Sub-Bar */}
           <div
             style={{
               paddingTop: '1.75rem',
-              borderTop: '1px solid var(--border-color)',
+              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -123,14 +172,14 @@ export default function Contact() {
               color: 'var(--text-dim)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-              <span>JAIPUR, INDIA</span>
-              <span>© {new Date().getFullYear()} AARON JAIN</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
+              <span>LNMIIT JAIPUR · B.TECH. ECE (&apos;28)</span>
+              <span>MUMBAI / JAIPUR, INDIA</span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
               <a
-                href="https://github.com/GoldleoM"
+                href="https://github.com/Jayant-devs"
                 target="_blank"
                 rel="noreferrer"
                 style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-muted)' }}
@@ -140,13 +189,23 @@ export default function Contact() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/aaron-jain"
+                href="https://www.linkedin.com/in/jayantchopra/"
                 target="_blank"
                 rel="noreferrer"
                 style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-muted)' }}
               >
                 <Linkedin size={14} />
                 <span>LINKEDIN</span>
+              </a>
+
+              <a
+                href="https://jayant-chopra.web.app/"
+                target="_blank"
+                rel="noreferrer"
+                style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-muted)' }}
+              >
+                <Globe size={14} />
+                <span>LIVE SITE</span>
               </a>
             </div>
           </div>

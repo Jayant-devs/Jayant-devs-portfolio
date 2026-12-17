@@ -5,12 +5,18 @@ export default function CustomCursor() {
   const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
   const [isHovered, setIsHovered] = useState(false);
   const [isPointer, setIsPointer] = useState(false);
+  const [enabled, setEnabled] = useState(true);
 
   useEffect(() => {
+    // Disable on touch / small mobile screens
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      setEnabled(false);
+      return;
+    }
+
     const onMouseMove = (e) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
 
-      // Check if mouse is over interactive element
       const target = e.target;
       if (
         target.tagName === 'A' ||
@@ -39,61 +45,63 @@ export default function CustomCursor() {
     };
   }, []);
 
+  if (!enabled) return null;
+
   return (
     <>
-      {/* Outer glowing ring */}
+      {/* Outer Probe Crosshair Reticle */}
       <motion.div
         aria-hidden="true"
         style={{
           position: 'fixed',
           top: 0,
           left: 0,
-          width: isPointer ? 48 : isHovered ? 20 : 36,
-          height: isPointer ? 48 : isHovered ? 20 : 36,
+          width: isPointer ? 44 : isHovered ? 22 : 32,
+          height: isPointer ? 44 : isHovered ? 22 : 32,
           borderRadius: '50%',
-          border: isPointer ? '1.5px solid #00f0ff' : '1px solid rgba(255, 255, 255, 0.3)',
-          backgroundColor: isPointer ? 'rgba(0, 240, 255, 0.08)' : 'transparent',
+          border: isPointer ? '1.5px solid #10b981' : '1px solid rgba(6, 182, 212, 0.4)',
+          backgroundColor: isPointer ? 'rgba(16, 185, 129, 0.08)' : 'transparent',
           pointerEvents: 'none',
           zIndex: 9999,
           mixBlendMode: 'screen',
         }}
         animate={{
-          x: mousePosition.x - (isPointer ? 24 : isHovered ? 10 : 18),
-          y: mousePosition.y - (isPointer ? 24 : isHovered ? 10 : 18),
+          x: mousePosition.x - (isPointer ? 22 : isHovered ? 11 : 16),
+          y: mousePosition.y - (isPointer ? 22 : isHovered ? 11 : 16),
           scale: isHovered ? 0.9 : 1,
         }}
         transition={{
           type: 'spring',
-          damping: 28,
-          stiffness: 400,
-          mass: 0.2,
+          damping: 30,
+          stiffness: 450,
+          mass: 0.15,
         }}
       />
 
-      {/* Inner dot */}
+      {/* Center Laser/Probe Pin Dot */}
       <motion.div
         aria-hidden="true"
         style={{
           position: 'fixed',
           top: 0,
           left: 0,
-          width: 6,
-          height: 6,
+          width: 5,
+          height: 5,
           borderRadius: '50%',
-          backgroundColor: isPointer ? '#00ffaa' : '#00f0ff',
-          boxShadow: isPointer ? '0 0 12px #00ffaa' : '0 0 10px #00f0ff',
+          backgroundColor: isPointer ? '#06b6d4' : '#10b981',
+          boxShadow: isPointer ? '0 0 10px #06b6d4' : '0 0 8px #10b981',
           pointerEvents: 'none',
           zIndex: 10000,
         }}
         animate={{
-          x: mousePosition.x - 3,
-          y: mousePosition.y - 3,
+          x: mousePosition.x - 2.5,
+          y: mousePosition.y - 2.5,
         }}
         transition={{
           type: 'spring',
-          damping: 40,
-          stiffness: 900,
-          mass: 0.05,
+          damping: 45,
+          stiffness: 1000,
+          mass: 0.04,
         }}
       />
     </>

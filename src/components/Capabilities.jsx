@@ -1,190 +1,199 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Compass, Cpu, Wrench } from 'lucide-react';
+import { coreCapabilities, complementaryExperience, currentlyExploring } from '../data/skills';
 
-const capabilitiesList = [
-  {
-    num: '01',
-    title: 'Machine Learning & AI Systems',
-    description: 'Regression models, similarity ranking, acoustic feature engineering, model evaluation, agentic workflows, tool calling, and local LLM integration.',
-    skills: [
-      { name: 'Agentic Workflows & Tool Calling', level: 95 },
-      { name: 'Cosine Similarity & Feature Eng.', level: 92 },
-      { name: 'Regression & Model Evaluation', level: 90 },
-      { name: 'Local LLMs (Ollama / Whisper)', level: 94 },
-    ],
-    tags: ['Agentic Workflows', 'Tool Calling', 'LLM Integration', 'Cosine Similarity', 'Feature Engineering'],
-  },
-  {
-    num: '02',
-    title: 'Languages & Core Computer Science',
-    description: 'Strong foundation in object-oriented programming, data structures, algorithms, operating systems, and computer architecture.',
-    skills: [
-      { name: 'Python (ML / Backends)', level: 95 },
-      { name: 'C / C++', level: 88 },
-      { name: 'Java', level: 85 },
-      { name: 'Data Structures & Algorithms', level: 92 },
-    ],
-    tags: ['C/C++', 'Python', 'Java', 'Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems'],
-  },
-  {
-    num: '03',
-    title: 'Libraries, Frameworks & Cloud Tools',
-    description: 'Building end-to-end ML services and full-stack web/mobile applications with modern developer frameworks and cloud tooling.',
-    skills: [
-      { name: 'Scikit-learn, Pandas & NumPy', level: 94 },
-      { name: 'FastAPI & Node.js REST', level: 92 },
-      { name: 'Firebase & Firestore DB', level: 90 },
-      { name: 'Git, Linux & Docker', level: 90 },
-    ],
-    tags: ['Scikit-learn', 'Pandas', 'NumPy', 'FastAPI', 'Firebase', 'Git', 'Linux', 'Docker', 'Ollama', 'VS Code'],
-  },
-];
+function SkillTierGrid({ categories, hoveredCategory, setHoveredCategory }) {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
+        gap: '1.5rem',
+      }}
+    >
+      {categories.map((cat, idx) => {
+        const isHovered = hoveredCategory === cat.id;
+        return (
+          <motion.div
+            key={cat.id}
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: idx * 0.05 }}
+            onMouseEnter={() => setHoveredCategory(cat.id)}
+            onMouseLeave={() => setHoveredCategory(null)}
+            className="card-solid"
+            style={{
+              padding: '1.75rem',
+              borderRadius: 'var(--radius-lg)',
+              borderTop: `3px solid ${cat.accent}`,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+            }}
+          >
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.65rem' }}>
+                <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#ffffff' }}>{cat.title}</h4>
+                <div
+                  style={{
+                    width: '8px',
+                    height: '8px',
+                    borderRadius: '50%',
+                    background: cat.accent,
+                    boxShadow: `0 0 10px ${cat.accent}`,
+                  }}
+                />
+              </div>
+
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.86rem', lineHeight: 1.55, marginBottom: '1.25rem' }}>
+                {cat.description}
+              </p>
+
+              <div className="tag-list">
+                {cat.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="tag-item"
+                    style={{
+                      borderColor: isHovered ? cat.accent : 'rgba(16, 185, 129, 0.25)',
+                      color: isHovered ? '#ffffff' : '#a7f3d0',
+                    }}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function Capabilities() {
-  const [hoveredIdx, setHoveredIdx] = useState(null);
+  const [hoveredCategory, setHoveredCategory] = useState(null);
 
   return (
-    <section id="capabilities" style={{ padding: '5.5rem 0', position: 'relative' }}>
+    <section id="skills" style={{ padding: '6.5rem 0', position: 'relative' }}>
       <div className="container">
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          style={{ marginBottom: '3rem' }}
+          transition={{ duration: 0.5 }}
+          style={{ marginBottom: '3.5rem' }}
         >
-          <div className="section-kicker">03 — Technical Resume Skills</div>
+          <div className="section-kicker">06 — Capabilities & Technical Stack</div>
           <h2 className="section-title">
-            Core skills & <em>learnings.</em>
+            Skills Categorized by <em>Practical Depth.</em>
           </h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', maxWidth: '740px', marginTop: '0.8rem' }}>
+            Organized honestly by hands-on proficiency—separating primary firmware capabilities, complementary hardware/lab experience, and active learning directions.
+          </p>
         </motion.div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '1.5rem',
-          }}
+        {/* Tier A: Core Capabilities */}
+        <div style={{ marginBottom: '4rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
+            <Cpu size={18} color="var(--accent-pcb)" />
+            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#ffffff' }}>
+              A. Core Capabilities — Embedded Firmware & STM32
+            </h3>
+          </div>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginBottom: '1.5rem' }}>
+            Areas backed by repeated driver builds, datasheet configuration, and hardware debugging.
+          </p>
+          <SkillTierGrid
+            categories={coreCapabilities}
+            hoveredCategory={hoveredCategory}
+            setHoveredCategory={setHoveredCategory}
+          />
+        </div>
+
+        {/* Tier B: Complementary Technical Experience */}
+        <div style={{ marginBottom: '4.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
+            <Wrench size={18} color="var(--accent-amber)" />
+            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#ffffff' }}>
+              B. Complementary Technical Experience
+            </h3>
+          </div>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginBottom: '1.5rem' }}>
+            Supporting hardware design, lab instrumentation, multi-MCU platforms, and control systems experience.
+          </p>
+          <SkillTierGrid
+            categories={complementaryExperience}
+            hoveredCategory={hoveredCategory}
+            setHoveredCategory={setHoveredCategory}
+          />
+        </div>
+
+        {/* Tier C: Currently Learning & Exploring */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
         >
-          {capabilitiesList.map((item, idx) => {
-            const isHovered = hoveredIdx === idx;
-            return (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
+            <Compass size={18} color="var(--accent-cyan)" />
+            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#ffffff' }}>
+              C. Currently Learning & Exploring
+            </h3>
+          </div>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.94rem', marginBottom: '2rem', maxWidth: '720px' }}>
+            Active learning tracks I am deliberately developing through hands-on experiments and deeper systems study.
+          </p>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: '1.25rem',
+            }}
+          >
+            {currentlyExploring.map((item, idx) => (
               <motion.div
-                key={item.num}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                onMouseEnter={() => setHoveredIdx(idx)}
-                onMouseLeave={() => setHoveredIdx(null)}
-                whileHover={{ y: -6 }}
-                className="card-solid"
+                key={item.topic}
+                whileHover={{ y: -4 }}
                 style={{
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '1.85rem',
+                  padding: '1.4rem',
+                  borderRadius: 'var(--radius-md)',
+                  background: '#09111d',
+                  border: '1px solid rgba(6, 182, 212, 0.25)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  borderColor: isHovered ? 'var(--accent-blue)' : 'rgba(255, 255, 255, 0.08)',
-                  boxShadow: isHovered ? '0 16px 40px -12px rgba(59, 130, 246, 0.2)' : '0 10px 30px -10px rgba(0, 0, 0, 0.6)',
-                  transition: 'all 0.25s ease',
                 }}
               >
                 <div>
                   <span
                     style={{
                       fontFamily: 'var(--font-mono)',
-                      fontSize: '1.1rem',
+                      fontSize: '0.72rem',
                       fontWeight: 700,
-                      color: isHovered ? '#ffffff' : 'var(--accent-blue)',
+                      color: 'var(--accent-cyan)',
                       display: 'block',
-                      marginBottom: '0.75rem',
-                      transition: 'color 0.25s ease',
+                      marginBottom: '0.4rem',
                     }}
                   >
-                    {item.num}
+                    {item.tag}
                   </span>
-
-                  <h3
-                    style={{
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: '1.25rem',
-                      fontWeight: 700,
-                      color: '#ffffff',
-                      marginBottom: '0.5rem',
-                    }}
-                  >
-                    {item.title}
-                  </h3>
-
-                  <p
-                    style={{
-                      color: 'var(--text-muted)',
-                      fontSize: '0.9rem',
-                      lineHeight: 1.6,
-                      marginBottom: '1.5rem',
-                    }}
-                  >
-                    {item.description}
+                  <h4 style={{ fontSize: '1.04rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.4rem' }}>
+                    {item.topic}
+                  </h4>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>
+                    {item.focus}
                   </p>
-
-                  {/* Skill Progress Bars */}
-                  <div style={{ marginBottom: '1.5rem' }}>
-                    {item.skills.map((s) => (
-                      <div key={s.name} style={{ marginBottom: '0.75rem' }}>
-                        <div
-                          style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            fontSize: '0.78rem',
-                            fontFamily: 'var(--font-mono)',
-                            color: isHovered ? '#ffffff' : 'var(--text-muted)',
-                            marginBottom: '0.25rem',
-                          }}
-                        >
-                          <span>{s.name}</span>
-                          <span>{s.level}%</span>
-                        </div>
-                        <div
-                          style={{
-                            width: '100%',
-                            height: '5px',
-                            background: '#070a12',
-                            borderRadius: '3px',
-                            overflow: 'hidden',
-                            border: '1px solid rgba(255, 255, 255, 0.08)',
-                          }}
-                        >
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${s.level}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 1, delay: 0.2 }}
-                            style={{
-                              height: '100%',
-                              background: isHovered
-                                ? 'linear-gradient(90deg, #3b82f6, #6366f1)'
-                                : '#2563eb',
-                              borderRadius: '3px',
-                            }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="tag-list" style={{ paddingTop: '1rem', borderTop: '1px solid var(--border-color)' }}>
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="tag-item">
-                      {tag}
-                    </span>
-                  ))}
                 </div>
               </motion.div>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

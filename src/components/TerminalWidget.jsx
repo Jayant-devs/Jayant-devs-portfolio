@@ -1,94 +1,22 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, X, Minus } from 'lucide-react';
-
-const QUOTES = [
-  '"Simplicity is prerequisite for reliability." — Edsger W. Dijkstra',
-  '"First, solve the problem. Then, write the code." — John Johnson',
-  '"In AI systems, prompt engineering is key, but architecture is king." — Aaron Jain',
-  '"There are 10 types of people in the world: those who understand binary, and those who don\'t."',
-  '"Make it work, make it right, make it fast." — Kent Beck',
-];
-
-const SKILL_RADAR = `
-    [AI & System Architecture Radar]
-              AI Agents (95%)
-                   ▲
-                   │
-  Computer Vision ─┼─ Vector Math (92%)
-        (90%)      │
-                   ▼
-            Full-Stack (90%)
-`;
-
-const MATRIX_RAIN = `
-01000001 01000001 01010010 01001111 01001110
-[MATRIX MODE ACTIVATED]
-01001010 01000001 01001001 01001110
-SYSTEM INFRASTRUCTURE RUNNING AT 100% EFFICIENCY.
-`;
-
-const COMMANDS = {
-  help: `Available Commands:
-  • whoami     - Display engineering bio & education details
-  • skills     - List core technical stack & ML frameworks
-  • projects   - Showcase selected resume systems
-  • leetcode   - View problem-solving telemetry summary
-  • quote      - Print random tech wisdom & engineering quote
-  • radar      - View ASCII skill radar graph
-  • matrix     - Execute Matrix hyperdrive protocol
-  • contact    - Get email & social links
-  • clear      - Clear terminal history
-  • exit       - Close terminal widget`,
-
-  whoami: `Aaron Jain
-AI Systems & Machine Learning Engineer
-Education: B.Tech in CSE @ LNMIIT (2024 - 2028)
-Location: Jaipur, India
-GitHub: github.com/GoldleoM | LinkedIn: linkedin.com/in/aaron-jain`,
-
-  skills: `Technical Stack:
-  [Languages]       C/C++, Python, Java
-  [Machine Learning] Scikit-learn, Pandas, NumPy, Regression, Cosine Similarity
-  [AI Systems]      Ollama, Local LLMs, Agentic Workflows, Tool Calling, CUDA
-  [Web & Cloud]      FastAPI, React, Flutter, Node.js, Firebase, Docker`,
-
-  projects: `Selected Featured Systems:
-  1. OpenCode Agent Environment (Ollama, Tool Calling, System Automation)
-  2. Frenzi — Audio DNA Recommender (FastAPI, 85K Tracks, Cosine Vector Search)
-  3. WatchParty (React 18, TypeScript, Firebase Realtime Sync)
-  4. Jarvis Voice Engine (Porcupine Wake, faster-whisper CUDA, Piper TTS)
-  5. AirCursor (OpenCV, MediaPipe, Win32 API Gesture Mouse)`,
-
-  leetcode: `LeetCode Telemetry (@erK8DJ0FyA):
-  • Total Solved: 85 Problems (38 Easy, 45 Medium, 2 Hard)
-  • Active Streak: 4 Days | Max Streak: 7 Days
-  • Total Active Days: 33 Days`,
-
-  radar: SKILL_RADAR,
-
-  matrix: MATRIX_RAIN,
-
-  contact: `Contact Details:
-  • Email:    aaronjain100@gmail.com
-  • GitHub:   https://github.com/GoldleoM
-  • LinkedIn: https://www.linkedin.com/in/aaron-jain`,
-};
+import { Terminal as TerminalIcon, X, Minus, Sparkles, Cpu } from 'lucide-react';
+import { TERMINAL_COMMANDS } from '../data/terminalCommands';
 
 export default function TerminalWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState([
-    { type: 'system', text: 'Aaron Jain OS Terminal [Version 2.4.0]' },
-    { type: 'system', text: 'Type "help", "matrix" or "whoami" to start. Press Ctrl + ` to toggle. Use ↑/↓ for command history.' },
+    { type: 'system', text: 'Jayant Chopra — Embedded Systems Lab CLI [v3.0.0]' },
+    { type: 'system', text: 'Type "help", "solve", "hardware", "scope" or "projects" to begin. Press Ctrl + ` to toggle.' },
   ]);
   const [commandHistory, setCommandHistory] = useState([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
 
   const bottomRef = useRef(null);
 
-  // Global Keyboard Shortcut: Ctrl + ` (backtick) or Cmd + `
+  // Global Keyboard Shortcut: Ctrl + ` or Cmd + `
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && (e.key === '`' || e.code === 'Backquote')) {
@@ -101,257 +29,276 @@ export default function TerminalWidget() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Auto scroll to bottom
   useEffect(() => {
     if (isOpen && !isMinimized) {
       bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [history, isOpen, isMinimized]);
 
-  // Terminal Arrow Up / Arrow Down Command History Navigation
-  const handleInputKeyDown = (e) => {
+  const handleCommand = (cmdText) => {
+    const trimmed = cmdText.trim();
+    if (!trimmed) return;
+
+    setCommandHistory((prev) => [...prev, trimmed]);
+    setHistoryIndex(-1);
+
+    // Normalize: collapse multiple spaces, trim — so "sudo  make  coffee" still resolves
+    const lowerCmd = trimmed.toLowerCase().replace(/\s+/g, ' ');
+
+    // Clear command
+    if (lowerCmd === 'clear') {
+      setHistory([]);
+      return;
+    }
+
+    if (lowerCmd === 'exit') {
+      setIsOpen(false);
+      return;
+    }
+
+    const output = TERMINAL_COMMANDS[lowerCmd];
+
+    setHistory((prev) => [
+      ...prev,
+      { type: 'user', text: `$ ${trimmed}` },
+      {
+        type: 'response',
+        text: output || `Command not found: "${trimmed}". Type "help" for a list of available engineering commands.`,
+      },
+    ]);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    handleCommand(input);
+    setInput('');
+  };
+
+  const handleKeyDownInput = (e) => {
     if (e.key === 'ArrowUp') {
       e.preventDefault();
       if (commandHistory.length === 0) return;
-      const nextIndex = historyIndex === -1 ? commandHistory.length - 1 : Math.max(0, historyIndex - 1);
-      setHistoryIndex(nextIndex);
-      setInput(commandHistory[nextIndex] || '');
+      const nextIdx = historyIndex === -1 ? commandHistory.length - 1 : Math.max(0, historyIndex - 1);
+      setHistoryIndex(nextIdx);
+      setInput(commandHistory[nextIdx]);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      if (commandHistory.length === 0 || historyIndex === -1) return;
-      const nextIndex = historyIndex + 1;
-      if (nextIndex >= commandHistory.length) {
+      if (historyIndex === -1) return;
+      const nextIdx = historyIndex + 1;
+      if (nextIdx >= commandHistory.length) {
         setHistoryIndex(-1);
         setInput('');
       } else {
-        setHistoryIndex(nextIndex);
-        setInput(commandHistory[nextIndex] || '');
+        setHistoryIndex(nextIdx);
+        setInput(commandHistory[nextIdx]);
       }
     }
   };
 
-  const handleCommand = (e) => {
-    e.preventDefault();
-    const cmd = input.trim().toLowerCase();
-    if (!cmd) return;
-
-    // Save to command history buffer
-    setCommandHistory((prev) => [...prev, input.trim()]);
-    setHistoryIndex(-1);
-
-    const newHistory = [...history, { type: 'user', text: `$ ${input}` }];
-
-    if (cmd === 'clear') {
-      setHistory([]);
-      setInput('');
-      return;
-    }
-
-    if (cmd === 'exit') {
-      setIsOpen(false);
-      setInput('');
-      return;
-    }
-
-    if (cmd === 'quote') {
-      const randomQuote = QUOTES[Math.floor(Math.random() * QUOTES.length)];
-      newHistory.push({ type: 'output', text: randomQuote });
-    } else if (COMMANDS[cmd]) {
-      newHistory.push({ type: 'output', text: COMMANDS[cmd] });
-    } else {
-      newHistory.push({
-        type: 'error',
-        text: `Command not found: "${cmd}". Type "help" for a list of available commands.`,
-      });
-    }
-
-    setHistory(newHistory);
-    setInput('');
-  };
-
   return (
     <>
-      {/* Floating Toggle Button */}
-      <motion.button
-        onClick={() => {
-          setIsOpen(!isOpen);
-          setIsMinimized(false);
-        }}
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
+      {/* Floating Toggle Button (bottom-right) */}
+      <div
         style={{
           position: 'fixed',
-          bottom: '2rem',
-          right: '2rem',
-          zIndex: 1000,
-          padding: '0.85rem 1.35rem',
-          borderRadius: 'var(--radius-full)',
-          background: '#0d121f',
-          border: '1px solid rgba(59, 130, 246, 0.4)',
-          color: '#ffffff',
-          boxShadow: '0 10px 30px -10px rgba(59, 130, 246, 0.4)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.65rem',
-          cursor: 'pointer',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '0.85rem',
-          fontWeight: 600,
+          bottom: '1.5rem',
+          right: '1.5rem',
+          zIndex: 90,
         }}
       >
-        <Terminal size={18} color="var(--accent-blue)" />
-        <span>CLI Shell</span>
-        <span
-          style={{
-            fontSize: '0.7rem',
-            padding: '0.15rem 0.4rem',
-            borderRadius: 'var(--radius-sm)',
-            background: '#070a12',
-            color: 'var(--text-dim)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+        <button
+          onClick={() => {
+            setIsOpen(!isOpen);
+            setIsMinimized(false);
           }}
+          className="terminal-toggle-btn"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.6rem',
+            padding: '0.65rem 1.15rem',
+            borderRadius: 'var(--radius-full)',
+            background: '#09121f',
+            border: '1px solid rgba(16, 185, 129, 0.4)',
+            color: '#a7f3d0',
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.84rem',
+            fontWeight: 700,
+            boxShadow: '0 8px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(16, 185, 129, 0.3)',
+            cursor: 'pointer',
+            transition: 'all 0.2s',
+          }}
+          aria-label="Toggle Engineering Terminal"
         >
-          Ctrl+`
-        </span>
-      </motion.button>
+          <TerminalIcon size={16} color="var(--accent-pcb)" />
+          <span>Lab CLI</span>
+          <span
+            className="terminal-shortcut"
+            style={{
+              padding: '0.1rem 0.4rem',
+              borderRadius: 'var(--radius-sm)',
+              background: '#04080e',
+              fontSize: '0.7rem',
+              color: 'var(--text-dim)',
+            }}
+          >
+            Ctrl+`
+          </span>
+        </button>
+      </div>
 
-      {/* Terminal Overlay Window */}
+      {/* Interactive Modal / Popout Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.95 }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              height: isMinimized ? '52px' : 'min(500px, 80vh)',
-            }}
-            exit={{ opacity: 0, y: 50, scale: 0.95 }}
-            transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+            className="terminal-widget-window"
             style={{
               position: 'fixed',
-              bottom: '5.5rem',
-              right: '2rem',
-              width: 'min(90vw, 560px)',
-              zIndex: 1001,
-              borderRadius: 'var(--radius-lg)',
+              bottom: '5rem',
+              right: '1.5rem',
+              width: 'min(620px, calc(100vw - 3rem))',
+              height: isMinimized ? '44px' : '440px',
+              zIndex: 95,
+              borderRadius: 'var(--radius-md)',
+              background: '#060a10',
+              border: '1px solid rgba(16, 185, 129, 0.35)',
+              boxShadow: '0 20px 50px -10px rgba(0, 0, 0, 0.9), 0 0 25px rgba(16, 185, 129, 0.2)',
               overflow: 'hidden',
-              background: '#070a12',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(59, 130, 246, 0.2)',
               display: 'flex',
               flexDirection: 'column',
+              fontFamily: 'var(--font-mono)',
             }}
           >
-            {/* Header Titlebar */}
+            {/* Terminal Window Header */}
             <div
               style={{
-                padding: '0.75rem 1.25rem',
-                background: '#0d121f',
-                borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                cursor: 'pointer',
-                userSelect: 'none',
+                padding: '0.65rem 1rem',
+                background: '#09101a',
+                borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
               }}
-              onClick={() => setIsMinimized(!isMinimized)}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <div style={{ display: 'flex', gap: '6px' }}>
-                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#ef4444' }} />
-                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#f59e0b' }} />
-                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10b981' }} />
-                </div>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#ffffff', fontWeight: 600 }}>
-                  aaron@portfolio:~$
-                </span>
-                <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', color: 'var(--text-dim)' }}>
-                  [Ctrl + `]
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <TerminalIcon size={15} color="var(--accent-pcb)" />
+                <span style={{ fontSize: '0.78rem', color: '#cbd5e1', fontWeight: 600 }}>
+                  jayant@embedded-lab:~
                 </span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsMinimized(!isMinimized);
+                  onClick={() => setIsMinimized(!isMinimized)}
+                  style={{
+                    color: 'var(--text-muted)',
+                    padding: '2px',
+                    borderRadius: '2px',
+                    display: 'flex',
+                    cursor: 'pointer',
                   }}
-                  style={{ color: 'var(--text-dim)', padding: '0.2rem' }}
+                  aria-label="Minimize terminal"
                 >
                   <Minus size={14} />
                 </button>
                 <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsOpen(false);
+                  onClick={() => setIsOpen(false)}
+                  style={{
+                    color: 'var(--text-muted)',
+                    padding: '2px',
+                    borderRadius: '2px',
+                    display: 'flex',
+                    cursor: 'pointer',
                   }}
-                  style={{ color: 'var(--text-dim)', padding: '0.2rem' }}
+                  aria-label="Close terminal"
                 >
                   <X size={14} />
                 </button>
               </div>
             </div>
 
-            {/* Terminal Body */}
+            {/* Terminal Content Body */}
             {!isMinimized && (
-              <div
-                style={{
-                  padding: '1.25rem',
-                  overflowY: 'auto',
-                  flexGrow: 1,
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.83rem',
-                  lineHeight: 1.6,
-                  color: '#e2e8f0',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.65rem',
-                }}
-              >
-                {history.map((item, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      whiteSpace: 'pre-wrap',
-                      color:
-                        item.type === 'user'
-                          ? '#3b82f6'
-                          : item.type === 'error'
-                          ? '#ef4444'
-                          : item.type === 'system'
-                          ? 'var(--text-dim)'
-                          : '#10b981',
-                    }}
-                  >
-                    {item.text}
-                  </div>
-                ))}
+              <>
+                <div
+                  style={{
+                    flex: 1,
+                    overflowY: 'auto',
+                    padding: '1rem',
+                    fontSize: '0.82rem',
+                    lineHeight: 1.6,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.6rem',
+                  }}
+                >
+                  {history.map((item, idx) => (
+                    <div key={idx}>
+                      {item.type === 'user' && (
+                        <div style={{ color: 'var(--accent-cyan)', fontWeight: 700 }}>
+                          {item.text}
+                        </div>
+                      )}
+                      {item.type === 'system' && (
+                        <div style={{ color: 'var(--accent-pcb)' }}>
+                          {item.text}
+                        </div>
+                      )}
+                      {item.type === 'response' && (
+                        <pre
+                          style={{
+                            color: '#cbd5e1',
+                            whiteSpace: 'pre-wrap',
+                            fontFamily: 'inherit',
+                            fontSize: '0.8rem',
+                          }}
+                        >
+                          {item.text}
+                        </pre>
+                      )}
+                    </div>
+                  ))}
+                  <div ref={bottomRef} />
+                </div>
 
-                {/* Input Prompt Form */}
-                <form onSubmit={handleCommand} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.5rem' }}>
-                  <span style={{ color: '#10b981', fontWeight: 700 }}>$</span>
+                {/* Input Line Form */}
+                <form
+                  onSubmit={handleSubmit}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '0.6rem 1rem',
+                    background: '#080d15',
+                    borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                  }}
+                >
+                  <span style={{ color: 'var(--accent-pcb)', marginRight: '0.5rem', fontWeight: 700 }}>
+                    $
+                  </span>
                   <input
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={handleInputKeyDown}
-                    placeholder='type "help", "matrix" or "quote"...'
+                    onKeyDown={handleKeyDownInput}
+                    placeholder="Type a command (e.g. 'hardware', 'scope', 'help')..."
                     autoFocus
                     style={{
-                      background: 'transparent',
+                      flex: 1,
+                      background: 'none',
                       border: 'none',
                       outline: 'none',
                       color: '#ffffff',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.83rem',
-                      width: '100%',
+                      fontFamily: 'inherit',
+                      fontSize: '0.84rem',
                     }}
                   />
                 </form>
-                <div ref={bottomRef} />
-              </div>
+              </>
             )}
           </motion.div>
         )}

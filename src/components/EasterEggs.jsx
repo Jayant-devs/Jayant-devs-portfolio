@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Terminal, Rocket, ShieldCheck, Zap } from 'lucide-react';
+import { Cpu, Zap, Activity, Radio, Sparkles } from 'lucide-react';
 
 export default function EasterEggs() {
-  const [konamiUnlocked, setKonamiUnlocked] = useState(false);
   const [activeToast, setActiveToast] = useState(null);
 
   // Konami Code Sequence: Up Up Down Down Left Right Left Right B A
@@ -27,12 +26,11 @@ export default function EasterEggs() {
       if (key === konamiCode[keyIndex].toLowerCase()) {
         keyIndex++;
         if (keyIndex === konamiCode.length) {
-          setKonamiUnlocked(true);
           setActiveToast({
-            title: 'HYPERDRIVE PROTOCOL UNLOCKED! 🚀',
-            subtitle: 'You entered the Konami Code! Rocket thrusters set to 200%.',
-            icon: Rocket,
-            color: '#3b82f6',
+            title: 'STM32 OVERCLOCK MODE ACTIVATED ⚡',
+            subtitle: 'ARM Cortex-M4 PLL boosted to 180 MHz. SPI2 DMA bus speedup primed!',
+            icon: Zap,
+            color: '#10b981',
           });
           keyIndex = 0;
         }
@@ -43,21 +41,6 @@ export default function EasterEggs() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  // Listen for custom profile headshot clicks event
-  useEffect(() => {
-    const handleProfileEgg = () => {
-      setActiveToast({
-        title: 'JARVIS PROTOCOL ACTIVATED 🎙️',
-        subtitle: '"At your service, boss. System performance: 100%."',
-        icon: Zap,
-        color: '#10b981',
-      });
-    };
-
-    window.addEventListener('profileHeadshotClickEgg', handleProfileEgg);
-    return () => window.removeEventListener('profileHeadshotClickEgg', handleProfileEgg);
   }, []);
 
   return (
@@ -76,7 +59,7 @@ export default function EasterEggs() {
             zIndex: 9999,
             padding: '1rem 1.75rem',
             borderRadius: 'var(--radius-lg)',
-            background: '#111827',
+            background: '#0a101b',
             border: `1.5px solid ${activeToast.color}`,
             boxShadow: `0 15px 40px -10px ${activeToast.color}60`,
             display: 'flex',
@@ -90,7 +73,7 @@ export default function EasterEggs() {
             style={{
               padding: '0.6rem',
               borderRadius: 'var(--radius-sm)',
-              background: '#151d2a',
+              background: '#070c14',
               color: activeToast.color,
             }}
           >
@@ -112,7 +95,7 @@ export default function EasterEggs() {
               marginLeft: '0.5rem',
             }}
           >
-            [Click to close]
+            [Click to dismiss]
           </span>
         </motion.div>
       )}

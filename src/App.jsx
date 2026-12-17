@@ -1,41 +1,59 @@
 import React from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
+
 import ScrollProgress from './components/ScrollProgress';
 import ReactiveBackground from './components/ReactiveBackground';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Projects from './components/Projects';
-import Timeline from './components/Timeline';
-import LeetCodeStats from './components/LeetCodeStats';
-import Capabilities from './components/Capabilities';
-import Contact from './components/Contact';
-import TerminalWidget from './components/TerminalWidget';
+import CustomCursor from './components/CustomCursor';
+import { AudioProvider } from './components/AudioEffects';
+import EasterEggs from './components/EasterEggs';
+import ScrollToTop from './components/ScrollToTop';
+
+import HomePage from './pages/HomePage';
+import ProjectsPage from './pages/ProjectsPage';
+import AboutPage from './pages/AboutPage';
+
+/**
+ * AnimatedRoutes — lives inside BrowserRouter so it can call useLocation().
+ * AnimatePresence with mode="wait" ensures the exit animation completes
+ * before the next page mounts.
+ */
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        {/* Catch-all — redirect unknown routes to Home */}
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
 
 export default function App() {
   return (
-    <div style={{ position: 'relative', overflowX: 'hidden' }}>
-      {/* Scroll Depth Progress Bar */}
-      <ScrollProgress />
+    <AudioProvider>
+      <BrowserRouter>
+        <div style={{ position: 'relative', overflowX: 'hidden' }}>
+          {/* Global: always visible on every page */}
+          <ScrollProgress />
+          <ReactiveBackground />
+          <Navbar />
+          <ScrollToTop />
 
-      {/* Velocity-Responsive Background & Flying Rocket Canvas */}
-      <ReactiveBackground />
+          {/* Page content with fade transitions */}
+          <AnimatedRoutes />
 
-      {/* Navigation Header */}
-      <Navbar />
-
-      {/* Main Content Sections */}
-      <main style={{ position: 'relative', zIndex: 1 }}>
-        <Hero />
-        <About />
-        <Projects />
-        <Timeline />
-        <LeetCodeStats username="erK8DJ0FyA" />
-        <Capabilities />
-        <Contact />
-      </main>
-
-      {/* Floating Interactive CLI Terminal */}
-      <TerminalWidget />
-    </div>
+          {/* Global overlays */}
+          <CustomCursor />
+          <EasterEggs />
+        </div>
+      </BrowserRouter>
+    </AudioProvider>
   );
 }

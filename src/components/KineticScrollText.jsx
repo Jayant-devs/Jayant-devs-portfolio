@@ -1,39 +1,40 @@
 import React from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
-export default function KineticScrollText({ text = 'AARON JAIN // AI SYSTEMS & MACHINE LEARNING', direction = 1 }) {
-  const { scrollY } = useScroll();
-
-  const rawX = useTransform(scrollY, (value) => value * 0.25 * direction);
-  const smoothX = useSpring(rawX, { stiffness: 200, damping: 25 });
+export default function KineticScrollText({
+  text = 'LEARN → BUILD → MEASURE → DEBUG → REPEAT // EMBEDDED FIRMWARE • HARDWARE • SENSOR FUSION • IOT',
+  direction = 1,
+}) {
+  const { scrollYProgress } = useScroll();
+  const x = useTransform(scrollYProgress, [0, 1], [0, direction * -450]);
 
   return (
     <div
       style={{
-        position: 'absolute',
-        top: '10%',
-        left: 0,
-        right: 0,
         overflow: 'hidden',
-        pointerEvents: 'none',
-        zIndex: 0,
+        whiteSpace: 'nowrap',
         userSelect: 'none',
+        pointerEvents: 'none',
+        padding: '1.2rem 0',
+        opacity: 0.18,
+        borderTop: '1px solid rgba(16, 185, 129, 0.2)',
+        borderBottom: '1px solid rgba(16, 185, 129, 0.2)',
+        background: '#04070c',
       }}
+      aria-hidden="true"
     >
       <motion.div
         style={{
-          x: smoothX,
-          whiteSpace: 'nowrap',
-          fontFamily: 'var(--font-heading)',
-          fontSize: 'clamp(4rem, 12vw, 10rem)',
+          x,
+          display: 'inline-block',
+          fontSize: 'clamp(1.8rem, 4vw, 3.2rem)',
           fontWeight: 900,
-          color: 'transparent',
-          WebkitTextStroke: '1.5px rgba(255, 255, 255, 0.04)',
-          letterSpacing: '-0.04em',
-          textTransform: 'uppercase',
+          fontFamily: 'Space Grotesk, var(--font-mono)',
+          letterSpacing: '0.12em',
+          color: 'var(--accent-pcb)',
         }}
       >
-        {text} — {text} — {text}
+        {text} &nbsp;///&nbsp; {text} &nbsp;///&nbsp; {text}
       </motion.div>
     </div>
   );
