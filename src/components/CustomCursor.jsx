@@ -1,44 +1,96 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
 
 export default function CustomCursor() {
-  const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
-  const [isHovered, setIsHovered] = useState(false);
-  const [isPointer, setIsPointer] = useState(false);
+  const outerRef = useRef(null);
+  const dotRef = useRef(null);
   const [enabled, setEnabled] = useState(true);
 
   useEffect(() => {
-    // Disable on touch / small mobile screens
+    // Disable on touch / coarse-pointer devices
     if (window.matchMedia('(pointer: coarse)').matches) {
       setEnabled(false);
       return;
     }
 
-    const onMouseMove = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
+    let targetX = -100;
+    let targetY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let isPointer = false;
+    let isPressed = false;
+    let rafId = 0;
 
-      const target = e.target;
-      if (
-        target.tagName === 'A' ||
-        target.tagName === 'BUTTON' ||
-        target.closest('a') ||
-        target.closest('button') ||
-        target.classList.contains('interactive')
-      ) {
-        setIsPointer(true);
-      } else {
-        setIsPointer(false);
+    const updateStyles = () => {
+      if (outerRef.current) {
+        const size = isPointer ? 44 : isPressed ? 22 : 32;
+        outerRef.current.style.width = `${size}px`;
+        outerRef.current.style.height = `${size}px`;
+        outerRef.current.style.borderColor = isPointer ? '#10b981' : 'rgba(6, 182, 212, 0.45)';
+        outerRef.current.style.backgroundColor = isPointer ? 'rgba(16, 185, 129, 0.08)' : 'transparent';
+      }
+      if (dotRef.current) {
+        const color = isPointer ? '#06b6d4' : '#10b981';
+        dotRef.current.style.backgroundColor = color;
+        dotRef.current.style.boxShadow = isPointer ? '0 0 8px #06b6d4' : '0 0 6px #10b981';
       }
     };
 
-    const onMouseDown = () => setIsHovered(true);
-    const onMouseUp = () => setIsHovered(false);
+    const render = () => {
+      // Dot snaps directly to the real cursor; outer ring eases smoothly with zero React re-renders
+      ringX += (targetX - ringX) * 0.28;
+      ringY += (targetY - ringY) * 0.28;
 
-    window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('mousedown', onMouseDown);
-    window.addEventListener('mouseup', onMouseUp);
+      const size = isPointer ? 44 : isPressed ? 22 : 32;
+      const half = size * 0.5;
+      const scale = isPressed ? 0.9 : 1;
+
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${targetX - 2.5}px, ${targetY - 2.5}px, 0)`;
+      }
+      if (outerRef.current) {
+        outerRef.current.style.transform = `translate3d(${ringX - half}px, ${ringY - half}px, 0) scale(${scale})`;
+      }
+
+      rafId = requestAnimationFrame(render);
+    };
+
+    const onMouseMove = (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (ringX === -100 && ringY === -100) {
+        ringX = targetX;
+        ringY = targetY;
+      }
+
+      const target = e.target;
+      const nextPointer =
+        target instanceof Element &&
+        Boolean(target.closest('a, button, .interactive'));
+
+      if (nextPointer !== isPointer) {
+        isPointer = nextPointer;
+        updateStyles();
+      }
+    };
+
+    const onMouseDown = () => {
+      isPressed = true;
+      updateStyles();
+    };
+    const onMouseUp = () => {
+      isPressed = false;
+      updateStyles();
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('mousedown', onMouseDown, { passive: true });
+    window.addEventListener('mouseup', onMouseUp, { passive: true });
+
+    updateStyles();
+    rafId = requestAnimationFrame(render);
 
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
@@ -50,36 +102,29 @@ export default function CustomCursor() {
   return (
     <>
       {/* Outer Probe Crosshair Reticle */}
-      <motion.div
+      <div
+        ref={outerRef}
         aria-hidden="true"
         style={{
           position: 'fixed',
           top: 0,
           left: 0,
-          width: isPointer ? 44 : isHovered ? 22 : 32,
-          height: isPointer ? 44 : isHovered ? 22 : 32,
+          width: 32,
+          height: 32,
           borderRadius: '50%',
-          border: isPointer ? '1.5px solid #10b981' : '1px solid rgba(6, 182, 212, 0.4)',
-          backgroundColor: isPointer ? 'rgba(16, 185, 129, 0.08)' : 'transparent',
+          border: '1px solid rgba(6, 182, 212, 0.45)',
+          backgroundColor: 'transparent',
           pointerEvents: 'none',
           zIndex: 9999,
-          mixBlendMode: 'screen',
-        }}
-        animate={{
-          x: mousePosition.x - (isPointer ? 22 : isHovered ? 11 : 16),
-          y: mousePosition.y - (isPointer ? 22 : isHovered ? 11 : 16),
-          scale: isHovered ? 0.9 : 1,
-        }}
-        transition={{
-          type: 'spring',
-          damping: 30,
-          stiffness: 450,
-          mass: 0.15,
+          willChange: 'transform',
+          transform: 'translate3d(-100px, -100px, 0)',
+          transition: 'width 0.14s ease, height 0.14s ease, border-color 0.14s ease, background-color 0.14s ease',
         }}
       />
 
       {/* Center Laser/Probe Pin Dot */}
-      <motion.div
+      <div
+        ref={dotRef}
         aria-hidden="true"
         style={{
           position: 'fixed',
@@ -88,20 +133,12 @@ export default function CustomCursor() {
           width: 5,
           height: 5,
           borderRadius: '50%',
-          backgroundColor: isPointer ? '#06b6d4' : '#10b981',
-          boxShadow: isPointer ? '0 0 10px #06b6d4' : '0 0 8px #10b981',
+          backgroundColor: '#10b981',
+          boxShadow: '0 0 6px #10b981',
           pointerEvents: 'none',
           zIndex: 10000,
-        }}
-        animate={{
-          x: mousePosition.x - 2.5,
-          y: mousePosition.y - 2.5,
-        }}
-        transition={{
-          type: 'spring',
-          damping: 45,
-          stiffness: 1000,
-          mass: 0.04,
+          willChange: 'transform',
+          transform: 'translate3d(-100px, -100px, 0)',
         }}
       />
     </>
