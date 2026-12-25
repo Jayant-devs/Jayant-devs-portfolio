@@ -164,7 +164,7 @@ export default function Hero() {
 
               <Magnetic distance={0.25}>
                 <a
-                  href="/resume.pdf"
+                  href="/Jayant_Chopra_CV.pdf"
                   target="_blank"
                   rel="noreferrer"
                   className="btn-outline"

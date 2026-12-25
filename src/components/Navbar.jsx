@@ -119,7 +119,7 @@ export default function Navbar() {
           {/* Resume — primary action */}
           <Magnetic distance={0.2}>
             <a
-              href="/resume.pdf"
+              href="/Jayant_Chopra_CV.pdf"
               target="_blank"
               rel="noreferrer"
               className="btn-primary"
@@ -202,7 +202,7 @@ export default function Navbar() {
               ))}
 
               <a
-                href="/resume.pdf"
+                href="/Jayant_Chopra_CV.pdf"
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
